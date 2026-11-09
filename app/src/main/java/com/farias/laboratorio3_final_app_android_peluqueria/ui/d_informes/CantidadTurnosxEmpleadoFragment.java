@@ -1,30 +1,24 @@
 package com.farias.laboratorio3_final_app_android_peluqueria.ui.d_informes;
 
-import androidx.lifecycle.ViewModelProvider;
-
 import android.graphics.Color;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-
-import android.provider.ContactsContract;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.farias.laboratorio3_final_app_android_peluqueria.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+
 import com.farias.laboratorio3_final_app_android_peluqueria.databinding.FragmentCantidadTurnosxEmpleadoBinding;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.DatosGrafico;
 import com.jjoe64.graphview.GraphView;
 import com.jjoe64.graphview.ValueDependentColor;
+import com.jjoe64.graphview.helper.StaticLabelsFormatter;
 import com.jjoe64.graphview.series.BarGraphSeries;
 import com.jjoe64.graphview.series.DataPoint;
-import com.jjoe64.graphview.series.LineGraphSeries;
-
-import java.util.ArrayList;
 
 public class CantidadTurnosxEmpleadoFragment extends Fragment {
 
@@ -33,6 +27,8 @@ public class CantidadTurnosxEmpleadoFragment extends Fragment {
     private View view;
     private GraphView graphViewBarra;
     private BarGraphSeries<DataPoint> seriesBarra;
+    private int datosSize;
+    private int numero=0;
 
     private int contador;
 
@@ -51,18 +47,44 @@ public class CantidadTurnosxEmpleadoFragment extends Fragment {
 
         mViewModel.getDatosGraficoMutableLiveData().observe(getViewLifecycleOwner(), datosGrafico -> {
 
+            // con los datosGrafico que me devuelve la consulta.
             contador = 0;
-            DataPoint[] dataSet = new DataPoint[datosGrafico.size()];
+            datosSize = datosGrafico.size()+1;  //Defino el tamaño del array
+            DataPoint[] dataSet = new DataPoint[datosSize];
+            String[] nombres = new String[datosSize];
+            StaticLabelsFormatter staticLabelsFormatter = new StaticLabelsFormatter(graphViewBarra);
+
+            dataSet[contador] = new DataPoint(contador,0);
+            nombres[contador] = "";
+            contador++;
+
             for (DatosGrafico dato : datosGrafico
             ) {
-                dataSet[contador] = new DataPoint(contador+1,dato.getCantidad());
-                Log.d("mensaje", "Los datos del Grafico " + contador + " " + dato.toString());
+                int num = dato.getCantidad();
+                dataSet[contador] = new DataPoint(contador,num);
+                nombres[contador] = dato.getEmpleado().getApellido();
+
+                if (num>numero){
+                    numero=num;
+                }
+
+                Log.d("mensaje", "Los datos del Grafico " + contador + " " + dato.getEmpleado().getApellido());
                 contador++;
             }
             seriesBarra = new BarGraphSeries<>(dataSet);
             graphViewBarra.addSeries(seriesBarra);
+            graphViewBarra.getViewport().setMinY(0);
+            graphViewBarra.getViewport().setMaxX(datosSize);
+            graphViewBarra.getViewport().setMaxY(numero+1);
+            graphViewBarra.getLegendRenderer().setVisible(true);
+            // use static labels for horizontal and vertical labels
+            // staticLabelsFormatter.setHorizontalLabels(nombres);
+            graphViewBarra.getGridLabelRenderer().setLabelFormatter(staticLabelsFormatter);
 
             graphViewBarra.setTitle("Turnos x empleado");
+            graphViewBarra.setTitleTextSize(100);
+            //graphViewBarra.setTitleColor()
+            //graphViewBarra.animate();
             seriesBarra.setValueDependentColor(new ValueDependentColor<DataPoint>() {
                 @Override
                 public int get(DataPoint data) {
@@ -70,15 +92,19 @@ public class CantidadTurnosxEmpleadoFragment extends Fragment {
                 }
             });
 
-            seriesBarra.setSpacing(20);
-            //seriesBarra.setDrawValuesOnTop(true);
+            seriesBarra.setSpacing(30);
             seriesBarra.setValuesOnTopColor(Color.BLUE);
+            seriesBarra.setDrawValuesOnTop(true);
             seriesBarra.setAnimated(true);
 
         });
 
+
+
         mViewModel.setDatosGraficoMutableLiveData();
         return view;
     }
+
+
 
 }

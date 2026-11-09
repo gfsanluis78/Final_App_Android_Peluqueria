@@ -136,4 +136,9 @@
         android:name="com.farias.laboratorio3_final_app_android_peluqueria.ui.d_informes.CantidadTurnosxEmpleadoFragment"
         android:label="Cantidad de turnos x profesional"
         tools:layout="@layout/fragment_cantidad_turnosx_empleado" />
+    <fragment
+        android:id="@+id/cantidadTurnosxEmpleadosMpAndroidFragment"
+        android:name="com.farias.laboratorio3_final_app_android_peluqueria.ui.d_informes.CantidadTurnosxEmpleadosMpAndroidFragment"
+        android:label="Cantidad de turnos x profesional MP"
+        tools:layout="@layout/fragment_cantidad_turnosx_empleados_mp_android" />
 </navigation>

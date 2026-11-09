@@ -15,8 +15,9 @@
         <com.jjoe64.graphview.GraphView
             android:id="@+id/graph_barra_1"
             android:layout_width="match_parent"
-            android:layout_height="200dip"
-            android:layout_marginBottom="403dp" />
+            android:layout_height="match_parent"/>
+            //android:layout_marginBottom="403dp"
+
 
         <TextView
             android:id="@+id/textView"

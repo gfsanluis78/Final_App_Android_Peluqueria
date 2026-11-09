@@ -48,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
 
         final EditText usernameEditText = binding.username;
         final EditText passwordEditText = binding.password;
-        final Button loginButton = binding.login;
+        final Button loginButton = binding.login, ayudaButton = binding.btnAyuda;
         final ProgressBar loadingProgressBar = binding.loading;
 
         loginViewModel.getLoginFormState().observe(this, new Observer<LoginFormState>() {
@@ -150,6 +150,15 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.makeText(getApplicationContext(), welcome, Toast.LENGTH_LONG).show();
                     }
                 });
+            }
+        });
+
+        ayudaButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String help;
+                help = "Usuario: juan@mail.com, password: 123456. Recordar ver el numero de puerto en Api en android y en Conveyor by keyoti";
+                Toast.makeText(getApplicationContext(), help, Toast.LENGTH_LONG).show();
             }
         });
     }

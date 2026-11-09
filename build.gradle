@@ -4,7 +4,9 @@ buildscript {
         google()
         mavenCentral()
         // todo: se agrega para graficos
-        maven { url 'https://jipack.io'}
+
+        // todo: comente para encontrar el gradle
+        // maven { url 'https://jitpack.io' }
 
     }
     dependencies {
@@ -19,6 +21,7 @@ buildscript {
 allprojects {
     repositories {
         //maven { url 'https://jitpack.io'}
+        //maven { url 'https://jitpack.io' }  //Agrego para mpandroid 22_06_2022
     }
 }
 

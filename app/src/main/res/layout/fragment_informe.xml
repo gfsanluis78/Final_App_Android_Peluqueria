@@ -11,10 +11,19 @@
         android:id="@+id/BT_inf_turno_x_profesional"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Turnos x profesional"
+        android:text="Turnos x profesional GV"
         android:layout_marginLeft="50dp"
         android:layout_marginRight="50dp">
     </Button>
+
+    <Button
+        android:id="@+id/BT_inf_turno_x_profesional2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="50dp"
+        android:layout_marginRight="50dp"
+        android:text="Turnos x profesional MP"></Button>
+
     <Button
         android:id="@+id/BT_inf_turno_profesional"
         android:layout_width="match_parent"

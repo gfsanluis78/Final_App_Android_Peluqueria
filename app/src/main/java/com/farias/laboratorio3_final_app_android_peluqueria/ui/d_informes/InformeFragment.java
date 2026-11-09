@@ -44,6 +44,14 @@ public class InformeFragment extends Fragment {
             }
         });
 
+        binding.BTInfTurnoXProfesional2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Log.d("mensaje", "click en boton 2");
+                Navigation.findNavController(view).navigate(R.id.cantidadTurnosxEmpleadosMpAndroidFragment);
+            }
+        });
+
 
         return view;
     }

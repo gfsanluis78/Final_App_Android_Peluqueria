@@ -12,7 +12,6 @@ import com.farias.laboratorio3_final_app_android_peluqueria.modelo.ConsultaHorar
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.DatosGrafico;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.Empleado;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.LoginRetrofit;
-import com.farias.laboratorio3_final_app_android_peluqueria.modelo.Preparacion;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.TipoDeTrabajo;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.Trabajo;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.Turno;
@@ -51,7 +50,7 @@ import retrofit2.http.POST;
 public class ApiClient {
     // Declaraciones
     private ArrayList<Cliente> clientes = new ArrayList<>();
-    private static final String URLBASE = "https://192.168.1.111:45455/api/";    //le pongo el nombre de Url base que es mas informativa, termina en /
+    private static final String URLBASE = "https://192.168.56.1:45455/api/";    //la cambie por https://192.168.1.111:45455/api/, le pongo el nombre de Url base que es mas informativa, termina en /
     private static PostInterface postInterface;
     private static SharedPreferences sharedPreferences;
 
