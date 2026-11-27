@@ -9,9 +9,11 @@ import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.text.Editable;
+import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.KeyEvent;
@@ -20,6 +22,7 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -27,6 +30,7 @@ import android.widget.Toast;
 import com.farias.laboratorio3_final_app_android_peluqueria.MainActivity;
 import com.farias.laboratorio3_final_app_android_peluqueria.databinding.ActivityLoginBinding;
 import com.farias.laboratorio3_final_app_android_peluqueria.modelo.Administrador;
+import com.farias.laboratorio3_final_app_android_peluqueria.request.ApiClient;
 
 import java.util.Objects;
 
@@ -50,6 +54,10 @@ public class LoginActivity extends AppCompatActivity {
         final EditText passwordEditText = binding.password;
         final Button loginButton = binding.login, ayudaButton = binding.btnAyuda;
         final ProgressBar loadingProgressBar = binding.loading;
+
+        // Carga la direccion del servidor guardada y el boton para cambiarla (la que da Conveyor)
+        ApiClient.getUrlBase(this);
+        binding.servidor.setOnClickListener(v -> mostrarDialogoServidor());
 
         loginViewModel.getLoginFormState().observe(this, new Observer<LoginFormState>() {
             @Override
@@ -163,6 +171,40 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+
+    private void mostrarDialogoServidor() {
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        input.setSingleLine(true);
+        input.setText(ApiClient.getUrlBase(this));
+        input.setSelectAllOnFocus(true);
+
+        FrameLayout contenedor = new FrameLayout(this);
+        int margen = (int) (20 * getResources().getDisplayMetrics().density);
+        contenedor.setPadding(margen, 0, margen, 0);
+        contenedor.addView(input);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Direccion del servidor")
+                .setMessage("Ingresa la direccion que muestra Conveyor en Visual Studio "
+                        + "(Remote URL), por ejemplo https://192.168.1.111:45455/\n\n"
+                        + "El celular y la PC tienen que estar en la misma red WiFi.")
+                .setView(contenedor)
+                .setPositiveButton("Guardar", (dialog, which) -> {
+                    String url = ApiClient.guardarUrlBase(this, input.getText().toString());
+                    if (url == null) {
+                        Toast.makeText(this, "Direccion invalida", Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(this, "Servidor: " + url, Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNeutralButton("Restablecer", (dialog, which) -> {
+                    ApiClient.restablecerUrlBase(this);
+                    Toast.makeText(this, "Servidor: " + ApiClient.getUrlBasePorDefecto(), Toast.LENGTH_LONG).show();
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
 
         private void showLoginFailed (@StringRes Integer errorString){
             Toast.makeText(getApplicationContext(), errorString, Toast.LENGTH_SHORT).show();

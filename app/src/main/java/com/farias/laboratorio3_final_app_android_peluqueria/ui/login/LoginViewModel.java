@@ -91,7 +91,8 @@ public class LoginViewModel extends AndroidViewModel {
             }
             @Override
             public void onFailure(Call<LoginRetrofit> call, Throwable t) {
-                Toast.makeText(context, "Fallo en la comunicacion con la APi web", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "No se pudo conectar con " + ApiClient.getUrlBase(context)
+                        + ". Revisa la direccion en \"Configurar servidor\"", Toast.LENGTH_LONG).show();
                 Log.d("mensaje: ", "Fallo en LoginVM/login "+t.getMessage());
                 suceso.postValue("Fallido");
             }

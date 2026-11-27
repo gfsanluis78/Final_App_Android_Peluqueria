@@ -4,6 +4,8 @@ import android.util.Log;
 
 import java.io.Serializable;
 
+import kotlin.text.UStringsKt;
+
 /**
  * Created by Genaro Farias el 10/11/2021.
  * Estudiante de la ULP
@@ -127,7 +129,7 @@ public class Cliente implements Serializable {
     }
 
     public String getUrlFoto() {
-        String urlBase = "http://192.168.43.51:45455/";
+        String urlBase = "http://192.168.1.111:45455/";
         String url = urlBase + avatar.replace("\\","/");
         Log.d("mensaje: ", "La url de la foto del cliente " + url);
 

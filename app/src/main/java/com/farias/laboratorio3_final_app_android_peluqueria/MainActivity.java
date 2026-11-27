@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
                     TextView h_nombre = header.findViewById(R.id.header_title);
                     TextView h_correo = header.findViewById(R.id.header_correo);
 
-                    Log.d("mensaje MainAct", administrador.getUrlFoto());
+                    Log.d("mensaje MainAct", "Foto: " + administrador.getUrlFoto());
 
                     h_nombre.setText(administrador.getNombre() + " " + administrador.getApellido());
                     h_correo.setText(administrador.getEmail());
