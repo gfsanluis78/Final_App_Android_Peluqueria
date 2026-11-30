@@ -1,5 +1,6 @@
 package com.farias.laboratorio3_final_app_android_peluqueria.modelo;
 
+import com.farias.laboratorio3_final_app_android_peluqueria.request.ApiClient;
 import android.util.Log;
 
 import java.io.Serializable;
@@ -129,8 +130,7 @@ public class Cliente implements Serializable {
     }
 
     public String getUrlFoto() {
-        String urlBase = "http://192.168.1.111:45455/";
-        String url = urlBase + avatar.replace("\\","/");
+        String url = ApiClient.armarUrlFoto(avatar);
         Log.d("mensaje: ", "La url de la foto del cliente " + url);
 
         return url;

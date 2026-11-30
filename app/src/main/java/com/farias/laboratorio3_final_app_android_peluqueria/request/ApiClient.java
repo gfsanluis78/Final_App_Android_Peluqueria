@@ -96,7 +96,7 @@ public class ApiClient {
     }
 
     // Arma la URL de una imagen (avatar, foto) con la IP y puerto del servidor configurado.
-    // Las fotos se piden por http, igual que antes, para que Glide no rechace el certificado.
+    // Las fotos se piden por https, igual que la API; Glide acepta el certificado gracias a MiGlideModule.
     public static String armarUrlFoto(String ruta) {
         if (ruta == null || ruta.trim().isEmpty()) {
             return null;

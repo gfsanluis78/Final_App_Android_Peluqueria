@@ -1,5 +1,6 @@
 package com.farias.laboratorio3_final_app_android_peluqueria.modelo;
 
+import com.farias.laboratorio3_final_app_android_peluqueria.request.ApiClient;
 import android.util.Log;
 
 import java.io.Serializable;
@@ -80,8 +81,7 @@ public class TipoDeTrabajo implements Serializable {
     }
 
     public String getUrlFoto() {
-        String urlBase = "http://192.168.1.111:45455/";
-        String url = urlBase + imagen;
+        String url = ApiClient.armarUrlFoto(imagen);
         Log.d("mensaje: ", "La url de la foto del tipo de trabajo es " + url);
 
         return url;
