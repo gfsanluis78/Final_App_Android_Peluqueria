@@ -7,5 +7,5 @@ dependencyResolutionManagement {
         maven { url 'https://jitpack.io' } //Add this line in your settings.gradle
     }
 }
-rootProject.name = "Laboratorio3_Final_App_Android_Peluqueria"
+rootProject.name = "Final_App_Android_Peluqueria"
 include ':app'
